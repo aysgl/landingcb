@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #74747b;
+        }
+
+        header {
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0px 20px;
+            margin: 20px auto;
+            max-width: 900px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            font-family: 'Urbanist', sans-serif;
+            box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo img {
+            height: 160px;
+            padding: 20px 0;
+            margin-top: 30px;
+            margin-left: 50px;
+        }
+
+        .navbar .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .navbar .menu li a {
+            text-decoration: none;
+            font-size: .9rem !important;
+            font-weight: 600;
+            color: #7d8596;
+            padding: 0px 8px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .navbar .menu li a:hover,
+        .navbar .menu li a.active {
+            color: #0a093b;
+        }
+
+        .randevu-btn {
+            background: #020025;
+            color: #fff;
+            font-size: 13px;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Tablet (max-width: 1024px) */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .navbar .menu {
+                gap: 15px;
+            }
+
+            .navbar .menu li a {
+                font-size: 14px;
+            }
+        }
+
+        /* Mobil (max-width: 768px) */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px 20px;
+            }
+
+            /* Menü başta gizli */
+            .navbar .menu {
+                display: none;
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+                background: #fff;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 10px;
+            }
+
+            /* Menü aktifken göster */
+            .navbar .menu.active {
+                display: flex;
+            }
+
+            /* Hamburger mobilde görünür */
+            .hamburger {
+                display: block;
+                font-size: 2rem;
+                cursor: pointer;
+                padding: 10px;
+                background-color: transparent;
+                /* opsiyonel: kırmızı yerine şeffaf */
+            }
+
+            .navbar {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .navbar .logo img {
+                height: 100px;
+                padding: 0;
+                margin: 0;
+            }
+
+            /* Menü linkleri mobilde tam genişlik */
+            .navbar .menu li a {
+                display: block;
+                padding: 10px;
+                width: 100%;
+            }
+
+            /* Randevu butonu mobilde gizli */
+            .randevu-btn {
+                display: none;
+            }
+        }
+
+        /* Desktop (min-width: 769px) */
+        @media (min-width: 769px) {
+            .navbar .menu {
+                display: flex !important;
+                flex-direction: row;
+                gap: 30px;
+            }
+
+            /* Hamburger desktopta gizli */
+            .hamburger {
+                display: none;
+            }
+
+
+            /* Randevu butonu desktopta görünür */
+            .randevu-btn {
+                display: inline-block;
+            }
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .urbanist {
+            font-family: 'Urbanist', sans-serif;
+            color: #000000;
+        }
+
+        .hero {
+            background: url('hero3.jpg') no-repeat right center;
+            background-size: cover;
+            height: 80vh;
+            width: 100%;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .overlay {
+            background: rgba(106, 175, 255, 0.5);
+            height: 80vh;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: radial-gradient(at bottom center, rgba(106, 175, 255, 1) 0%, rgba(17, 3, 228, 1) 100%) !important;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .container {
+            padding: 60px 20px;
+            max-width: 1240px;
+            margin: auto;
+        }
+
+        /* Tablet (max-width: 991px) */
+        @media (max-width: 991px) {
+            .container {
+                padding: 40px 15px;
+                max-width: 90%;
+            }
+        }
+
+        /* Mobil (max-width: 576px) */
+        @media (max-width: 576px) {
+            .container {
+                padding: 25px 10px;
+                max-width: 100%;
+            }
+        }
+
+        .text-center {
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .text-start {
+            text-align: start;
+            justify-content: start;
+            align-items: start;
+        }
+
+        .title {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 32px;
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .description {
+            margin: auto;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .badge {
+            color: #6aafff;
+            background-color: rgba(106, 175, 255, .1);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 1px solid #fff;
+            box-shadow: 0px 3px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: inline-block;
+            padding: 8px 16px;
+            line-height: 11px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .customers {
+            display: flex;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .customers .avatars {
+            display: flex;
+        }
+
+        .customers .avatars img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            margin-left: -16px;
+        }
+
+        .customers .avatars img:first-child {
+            margin-left: 0;
+        }
+
+        .customers span {
+            margin-left: 15px;
+            font-size: .8rem;
+            color: #0a093b;
+        }
+
+        .row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .col {
+            flex: 1 1 50%;
+            max-width: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .col {
+                flex: 1 1 100%;
+                max-width: 100%;
+                width: 100%;
+                margin: .25rem !important;
+            }
+        }
+
+        .badge-card {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 15px 20px;
+            border-radius: 6px;
+            max-width: 250px;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-card .icon-wrapper img {
+            width: 60px;
+            height: 60px;
+            margin-left: -50px;
+        }
+
+        .badge-card .info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .badge-card .number sup {
+            font-size: 1.5rem;
+            vertical-align: top;
+        }
+
+        ul.ul li {
+            list-style: none;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        ul.ul li::before {
+            content: '';
+            position: absolute;
+            left: 0px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="%236aafff" d="M504 256c0 136.967-111.033 248-248 248S8 392.967 8 256 119.033 8 256 8s248 111.033 248 248zM227.314 387.314l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.249-16.379-6.249-22.628 0L216 308.118l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.249 16.379 6.249 22.628.001z"/></svg>') no-repeat center/contain;
+        }
+
+        .faq-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-item.active {
+            background-color: rgba(106, 175, 255, .1);
+        }
+
+        .faq-item h4 {
+            margin: 0;
+            padding: 10px 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .faq-item.active h4 {
+            color: #6aafff;
+        }
+
+        .faq-item h4 span {
+            color: #6aafff;
+            font-size: 1.5rem;
+            font-weight: lighter;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active h4 span {
+            transform: rotate(45deg);
+        }
+
+        .faq-item p {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin: 0;
+            padding: 0;
+            padding-left: 20px;
+        }
+
+        .faq-item.active p {
+            max-height: 500px;
+            padding-top: 10px;
+        }
+
+        .form-wrapper {
+            width: 100%;
+        }
+
+        .form-wrapper h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1b1b1b;
+        }
+
+        .form-wrapper p {
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .form-wrapper input,
+        .form-wrapper textarea,
+        .form-wrapper button {
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .form-wrapper input:focus,
+        .form-wrapper textarea:focus {
+            outline: none;
+            border-color: #6aafff;
+        }
+
+        .form-wrapper button {
+            background: linear-gradient(90deg, #6aafff 0%, #1103e4 100%);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-wrapper button:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .col {
+                flex: 1 1 100%;
+            }
+        }
+
+        footer {
+            background: #0b0a23;
+            padding: 40px 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .footer-logo img {
+            max-width: 150px;
+        }
+
+        .newsletter {
+            margin-top: 20px;
+        }
+
+        .newsletter h4 {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .newsletter input {
+            padding: 10px;
+            border: none;
+            border-radius: 6px 0 0 6px;
+            outline: none;
+            flex: 1;
+        }
+
+        .newsletter button {
+            background: #1103e4;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .newsletter form {
+            display: flex;
+            max-width: 300px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        ul li a {
+            text-decoration: none;
+            color: #ccc;
+            transition: color 0.3s;
+        }
+
+        ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 10px;
+            background: #1103e4;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo" style="margin-bottom: -3rem;">
+            <img src="logo.png" alt="Logo">
+        </div>
+
+        <!-- Hamburger Buton -->
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+        <ul class="menu">
+            <li><a href="#">Anasayfa</a></li>
+            <li><a href="#">Hakkımızda</a></li>
+            <li><a href="#">Tedaviler</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">İletişim</a></li>
+        </ul>
+
+        <a href="#" class="randevu-btn">Randevu Al</a>
+    </header>
+
+    <section class="hero">
+        <div
+            style="max-width: 500px; height: 100%; display: flex; flex-direction: column; text-align: start; justify-content: center; position: relative; z-index: 1;">
+            <h1 style="font-size: 2.75rem; font-weight: 800; margin-bottom: 1rem; margin-top: 5rem; line-height: 1.3;">
+                Görünmez Konfor, Fark Edilen Gülüş
+            </h1>
+            <p class="urbanist" style="font-size: 1.2rem; margin-bottom: 1rem;">
+                Günlük hayatınızı etkilemeden estetik ve sağlıklı bir gülüşe sahip olun.
+            </p>
+
+            <div class="customers" style="margin-bottom: 2rem;">
+                <div class="avatars">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="müşteri">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="müşteri">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="müşteri">
+                    <img src="https://randomuser.me/api/portraits/men/21.jpg" alt="müşteri">
+                </div>
+                <span>1000+ Mutlu Müşteri</span>
+            </div>
+
+            <div>
+                <a href="#features" class="btn">Hemen Keşfet</a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="title text-center">
+                <div class="badge">Şeffaf Plak Tedavisi</div>
+                Şeffaf Plak Tedavisi Nedir?
+            </h2>
+            <p class="description text-center">
+                Telsiz ortodonti tedavisi veya şeffaf plak tedavisi, klasik metal ya da porselen teller olmadan, 3
+                boyutlu yazıcılarla kişiye özel hazırlanan şeffaf plaklar ile yapılan ortodontik tedavidir.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <h2 class="title text-start">
+                        <div class="badge">Özellikleri Keşfet</div>
+                        Şeffaf Plak Tedavisi Özellikleri
+                    </h2>
+                    <p class="text-start" style="margin-bottom: 2rem;">Şeffaf plaklı tedavi, estetik ve konforlu bir
+                        ortodonti yöntemidir.</p>
+                    <ul class="urbanist ul">
+                        <li>Çapraşık Diş Düzeltme</li>
+                        <li>Ayrık Diş Kapatma</li>
+                        <li>Diş Konum Bozukluğu</li>
+                        <li>Yamuk / Orantısız Diş</li>
+                        <li>Eğimli Dişleri Hizalama</li>
+                        <li>Çıkık Dişleri Geri Alma</li>
+                        <li>Gömülü Diş Tedavisi</li>
+                        <li>Yarı Çıkmış Dişleri Yerine Getirme</li>
+                        <li>Estetik Diş Sıralama</li>
+                        <li>Doğal Gülüş Estetiği</li>
+                    </ul>
+                </div>
+                <div class="col" style="position: relative;">
+                    <img style="display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px;"
+                        src="hero.webp" alt="şeffaf plak tedavisi">
+                    <div class="badge-card">
+                        <div class="icon-wrapper">
+                            <img src="badge1.png" alt="ikon">
+                        </div>
+                        <div class="info">
+                            <span class="number urbanist">99<sup>+</sup></span>
+                            <span>Müşteri Memnuniyeti</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="row">
+                <div class="col" style="position: relative;">
+                    <div class="badge-card">
+                        <div class="icon-wrapper">
+                            <img src="badge2.png" alt="ikon">
+                        </div>
+                        <div class="info">
+                            <span class="number urbanist" style="font-size: 1.2rem;">Uzm. Dr. Çağrı Şibal</span>
+                            <span style="font-size: .8rem;">Ortodonti Uzmanı Diş Hekimi</span>
+                        </div>
+                    </div>
+                    <img style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 6px;"
+                        src="doktor.jpeg" alt="doktor">
+                </div>
+                <div class="col">
+                    <h2 class="title text-start">
+                        <div class="badge">Uzman Doktor</div>
+                        2012 Diş Hekimliği Uzmanlık Sınavı Türkiye Birincisi
+                    </h2>
+                    <div>İzmir’de ilk öğrenimini tamamlayan Dr. Çağrı Şibal, Ankara Üniversitesi Diş Hekimliği
+                        Fakültesi’nde eğitimine başlamış ve Hacettepe Üniversitesi Ortodonti Anabilim Dalı’nda uzmanlık
+                        eğitimini tamamlamıştır.</div>
+                    <div class="urbanist" style="margin:2rem 0; font-size: 1.2rem; font-weight: 600;">Öne Çıkan Başarı
+                        ve Deneyimleri:</div>
+                    <ul class="urbanist ul">
+                        <li>2012 Diş Hekimliği Uzmanlık Sınavı Türkiye 1.’si</li>
+                        <li>Uzmanlık alanında uzun yıllar kurslar ve dersler vermiştir</li>
+                        <li>Toplam 14 yayımlanmış ve yayımlanacak kitabı bulunmaktadır</li>
+                        <li>Ortodontideki en güncel gelişmeleri takip eder</li>
+                        <li>Düzenli olarak bilimsel kongre ve etkinliklerde yer alır</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="row" style="align-items: start; justify-content: start;">
+                <div class="col" style="position: sticky; top: 20px; z-index: 100;">
+                    <h2 class="title text-start" style="padding-right: 4rem;">
+                        <div class="badge">S.S.S.</div>
+                        Şeffaf Plak Tedavisi Sıkça Sorulan Sorular
+                    </h2>
+                </div>
+                <div class="col">
+                    <div class="faq-content">
+                        <div class="faq-item active">
+                            <h4>Şeffaf Plak (İnvisalign) Tedavisi Gerçekten Estetik Midir? <span>+</span></h4>
+                            <p>Evet, şeffaf plaklar dişlerin şekline özel olarak üretilen şeffaf ve ince bir materyal
+                                olduğu için görünmezler.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Şeffaf Plak (İnvisalign) tedavisi hangi hastalara uygulanıyor? <span>+</span></h4>
+                            <p>Yaş grubu olarak şeffaf plak tedavilerinde yaş sınırı bulunmamaktadır.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Ağrı olur mu? <span>+</span></h4>
+                            <p>Şeffaf plaklar sayesinde ağrı minimum seviyededir.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Şeffaf Plak (İnvisalign) Tedavisi Ne Kadar Sürer? <span>+</span></h4>
+                            <p>Genellikle hafif çapraşıklarda 3 ay – 9 ay gibi sürelerde tedavi tamamlanabilirken
+                                şiddetli çapraşıklıklarda bu süre 18 aya kadar çıkabilmektedir.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Şeffaf Plak (İnvisalign) Tedavisinde ne sıklıkta kontrol gerekiyor? <span>+</span></h4>
+                            <p>Genellikle 4 hafta ile 8 hafta arasında kontrol seansı uygulanır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="row"
+            style="background-image: url('hero.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+            <div class="col"></div>
+            <div class="col" style="margin: 6px 4rem; background-color: #fff; border-radius: 6px; padding: 4rem;">
+                <div class="form-wrapper">
+                    <h2 class="urbanist">Bize Ulaşın</h2>
+                    <p>Sorularınız için formu doldurun, size en kısa sürede dönüş yapalım.</p>
+                    <form style="display: flex; flex-direction: column; gap: 10px;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" placeholder="Adınız" required>
+                            <input type="text" placeholder="Soyadınız" required>
+                        </div>
+                        <input type="email" placeholder="E-posta Adresiniz" required>
+                        <input type="tel" placeholder="Telefon Numaranız">
+                        <textarea placeholder="Mesajınız" rows="5"></textarea>
+                        <button class="btn" type="submit">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Logo">
+                <div class="newsletter">
+                    <h4 style="color: #fff;">Bültenimize abone olun</h4>
+                    <form>
+                        <input type="email" placeholder="Eposta adresiniz">
+                        <button type="submit">→</button>
+                    </form>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <h4 style="color: #fff;">Menü</h4>
+                <ul>
+                    <li><a href="#">Anasayfa</a></li>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">Tedaviler</a></li>
+                </ul>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <h4 style="color: #fff;">Koşullar</h4>
+                <ul>
+                    <li><a href="#">Aydınlatma Metni</a></li>
+                    <li><a href="#">KVKK Politikası</a></li>
+                </ul>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <h4 style="color: #fff;">Bize Ulaşın</h4>
+                <p>Pzt-Cmt : 10:00-19:00</p>
+                <p>Avcılar Exclusive, Mansuroğlu,<br>288/4. Sk No:9/1 A Blok Ofis: 39,<br>35535 Bayraklı/İzmir</p>
+                <p>info@cagrisibal.com</p>
+                <p>+90 532 505 4008</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                <p>Telif Hakkı © 2025. Tüm hakları saklıdır. <a href="#">Simur Digital</a> tarafından desteklenmektedir.
+                </p>
+            </div>
+
+            <div class="social-icons">
+                <a href="#"><img style="object-fit: cover; width: 30px; height: 30px; display: block;"
+                        src="whatsapp.png" alt="WhatsApp"></a>
+                <a href="#"><img style="object-fit: cover; width: 30px; height: 30px; display: block;"
+                        src="instagram.png" alt="Instagram"></a>
+                <a href="#"><img style="object-fit: cover; width: 30px; height: 30px; display: block;"
+                        src="facebook.png" alt="Facebook"></a>
+                <a href="#"><img style="object-fit: cover; width: 30px; height: 30px; display: block;" src="youtube.png"
+                        alt="Youtube"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('h4');
+            question.addEventListener('click', () => {
+                faqItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        function toggleMenu() {
+            document.querySelector(".menu").classList.toggle("active");
+        }
+    </script>
+
+</body>
+
+</html>
